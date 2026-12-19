@@ -3,314 +3,192 @@
 <html lang="fa" dir="rtl">
 <head>
 <meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>BOMBER | فروشگاه</title>
-
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>BOMBER STORE</title>
 <style>
-* {
-  box-sizing: border-box;
-}
-
-body {
-  margin: 0;
-  font-family: Tahoma, sans-serif;
-  background: #f3f7ff;
-  color: #172b4d;
-}
-
-header {
-  background: #0755d9;
-  color: white;
-  padding: 22px 15px;
-  text-align: center;
-  border-radius: 0 0 22px 22px;
-}
-
-.logo {
-  font-size: 30px;
-  font-weight: bold;
-  letter-spacing: 3px;
-}
-
-header p {
-  margin-bottom: 0;
-}
-
-.cart-button {
-  display: block;
-  margin: 15px auto;
-  padding: 12px 25px;
-  background: white;
-  color: #0755d9;
-  border: 0;
-  border-radius: 12px;
-  font-size: 16px;
-  font-weight: bold;
-}
-
-.container {
-  padding: 15px;
-  max-width: 650px;
-  margin: auto;
-}
-
-h2 {
-  text-align: center;
-}
-
-.products {
-  display: grid;
-  grid-template-columns: 1fr 1fr;
-  gap: 13px;
-}
-
-.product {
-  background: white;
-  padding: 17px 10px;
-  text-align: center;
-  border-radius: 15px;
-  box-shadow: 0 3px 12px #dce6f5;
-}
-
-.product h3 {
-  margin: 8px 0;
-}
-
-.price {
-  color: #0755d9;
-  font-weight: bold;
-  margin: 12px;
-}
-
-.buy {
-  background: #0755d9;
-  color: white;
-  border: none;
-  padding: 10px;
-  width: 100%;
-  border-radius: 9px;
-  font-size: 14px;
-}
-
-#toast {
-  display: none;
-  position: fixed;
-  top: 15px;
-  left: 15px;
-  right: 15px;
-  background: #16a34a;
-  color: white;
-  padding: 14px;
-  text-align: center;
-  border-radius: 12px;
-  z-index: 10;
-}
-
-#cart {
-  margin-top: 30px;
-  padding: 18px;
-  background: white;
-  border-radius: 15px;
-  box-shadow: 0 3px 12px #dce6f5;
-  scroll-margin-top: 15px;
-}
-
-.cart-item {
-  display: flex;
-  justify-content: space-between;
-  align-items: center;
-  gap: 8px;
-  padding: 12px 0;
-  border-bottom: 1px solid #eee;
-}
-
-.remove {
-  background: #fee2e2;
-  color: #dc2626;
-  border: 0;
-  padding: 7px;
-  border-radius: 7px;
-}
-
-.total {
-  color: #0755d9;
-  font-size: 19px;
-  font-weight: bold;
-  margin: 18px 0;
-}
-
-.checkout {
-  width: 100%;
-  background: #16a34a;
-  color: white;
-  border: none;
-  padding: 14px;
-  border-radius: 10px;
-  font-size: 16px;
-}
-
-footer {
-  text-align: center;
-  padding: 25px;
-  color: #64748b;
-}
+*{box-sizing:border-box}
+body{margin:0;font-family:Tahoma,sans-serif;background:#f3f7ff;color:#172b4d}
+header{background:#0755d9;color:white;text-align:center;padding:25px;border-radius:0 0 22px 22px}
+.logo{font-size:28px;font-weight:bold}
+.container{max-width:650px;margin:auto;padding:15px}
+h2{text-align:center}
+.products{display:grid;grid-template-columns:1fr 1fr;gap:13px}
+.product{background:white;padding:18px 10px;text-align:center;border-radius:15px;box-shadow:0 3px 12px #dce6f5}
+.price{color:#0755d9;font-weight:bold;margin:12px}
+button{border:0;border-radius:10px;padding:12px;font-weight:bold;cursor:pointer}
+.buy{background:#0755d9;color:white;width:100%}
+.cart-button{background:white;color:#0755d9;margin-top:12px}
+#cart,#payment{margin-top:25px;padding:18px;background:white;border-radius:15px;box-shadow:0 3px 12px #dce6f5}
+.cart-item{display:flex;justify-content:space-between;align-items:center;gap:6px;padding:12px 0;border-bottom:1px solid #eee}
+.remove{background:#fee2e2;color:#dc2626;padding:8px}
+.total{color:#0755d9;font-size:19px;font-weight:bold;margin:18px 0}
+.checkout{width:100%;background:#16a34a;color:white}
+#payment{display:none}
+.card-info{background:#eff6ff;padding:17px;border-radius:12px;text-align:center;line-height:2}
+.card-number{font-size:21px;font-weight:bold;direction:ltr;display:block;letter-spacing:1px}
+.warning{color:#b45309;background:#fff7ed;padding:13px;border-radius:10px;line-height:2;font-size:14px}
+.rubika,.copy{display:block;width:100%;text-align:center;padding:14px;border:0;border-radius:10px;margin-top:12px;font-weight:bold;cursor:pointer}
+.rubika{background:#0755d9;color:white;text-decoration:none}
+.copy{background:#e2e8f0;color:#172b4d}
+footer{text-align:center;padding:25px;color:#64748b}
 </style>
 </head>
-
 <body>
 
 <header>
-  <div class="logo">ＢＯＭＢＥＲ</div>
-  <p>به فروشگاه ما خوش آمدید 💙</p>
-
-  <button class="cart-button" onclick="goCart()">
-    🛒 سبد خرید (<span id="count">0</span>)
-  </button>
+<div class="logo">BOMBER STORE</div>
+<p>به فروشگاه ما خوش آمدید 💙</p>
+<button class="cart-button" onclick="goCart()">
+🛒 سبد خرید (<span id="count">0</span>)
+</button>
 </header>
 
-<div id="toast">✅ به سبد خرید اضافه شد</div>
-
 <main class="container">
-
 <h2>🛍️ محصولات فروشگاه</h2>
 
 <div class="products">
+<div class="product">
+<h3>نینجا</h3>
+<div class="price">۷۵ تومان</div>
+<button class="buy" onclick="add('نینجا',75)">افزودن به سبد</button>
+</div>
 
-  <div class="product">
-    <h3>نینجا</h3>
-    <div class="price">۷۵ تومان</div>
-    <button class="buy" onclick="add('نینجا',75)">
-      افزودن به سبد
-    </button>
-  </div>
+<div class="product">
+<h3>هاپ</h3>
+<div class="price">۹۵ تومان</div>
+<button class="buy" onclick="add('هاپ',95)">افزودن به سبد</button>
+</div>
 
-  <div class="product">
-    <h3>هاپ</h3>
-    <div class="price">۹۵ تومان</div>
-    <button class="buy" onclick="add('هاپ',95)">
-      افزودن به سبد
-    </button>
-  </div>
+<div class="product">
+<h3>تک کیوان</h3>
+<div class="price">۱۱۰ تومان</div>
+<button class="buy" onclick="add('تک کیوان',110)">افزودن به سبد</button>
+</div>
 
-  <div class="product">
-    <h3>تک کیوان</h3>
-    <div class="price">۱۱۰ تومان</div>
-    <button class="buy" onclick="add('تک کیوان',110)">
-      افزودن به سبد
-    </button>
-  </div>
-
-  <div class="product">
-    <h3>رسید ساز بلو</h3>
-    <div class="price">۵۵ تومان</div>
-    <button class="buy" onclick="add('رسید ساز بلو',55)">
-      افزودن به سبد
-    </button>
-  </div>
-
+<div class="product">
+<h3>رسید ساز بلو</h3>
+<div class="price">۵۵ تومان</div>
+<button class="buy" onclick="add('رسید ساز بلو',55)">افزودن به سبد</button>
+</div>
 </div>
 
 <section id="cart">
-  <h2>🛒 سبد خرید شما</h2>
-
-  <div id="items">
-    <p>سبد خرید شما خالی است.</p>
-  </div>
-
-  <div class="total">
-    جمع کل: <span id="total">۰</span> تومان
-  </div>
-
-  <button class="checkout" onclick="checkout()">
-    تأیید سفارش و ادامه
-  </button>
+<h2>🛒 سبد خرید</h2>
+<div id="items">سبد خرید شما خالی است.</div>
+<div class="total">مبلغ کل: <span id="total">۰</span> تومان</div>
+<button class="checkout" onclick="checkout()">ثبت سفارش</button>
 </section>
 
+<section id="payment">
+<h2>💳 اطلاعات پرداخت</h2>
+
+<div class="card-info">
+<strong>این شماره کارت فروشنده است.</strong>
+<span class="card-number">6037 7014 4731 1702</span>
+<strong>به نام: اعظم محمودی</strong>
+</div>
+
+<p class="warning">
+⚠️ مشترک گرامی، از ارسال رسید فیک پرهیز کنید؛
+در صورت ارسال رسید جعلی، بلاک خواهید شد.
+</p>
+
+<p>
+پس از واریز، رسید پرداخت را در روبیکا ارسال کنید
+تا پس از بررسی پرداخت، فایل به دستتان برسد.
+</p>
+
+<button class="copy" onclick="copyOrder()">📋 کپی متن سفارش</button>
+
+<a class="rubika" href="https://rubika.ir/BBBBB148" target="_blank">
+رفتن به روبیکا و ارسال رسید
+</a>
+</section>
 </main>
 
-<footer>
-  ＢＯＭＢＥＲ © 2026
-</footer>
+<footer>BOMBER STORE © 2026</footer>
 
 <script>
-let cart = [];
+let cart=[];
+let orderMessage="";
 
-function add(name, price) {
-  let item = cart.find(x => x.name === name);
-
-  if (item) {
-    item.qty++;
-  } else {
-    cart.push({name, price, qty: 1});
-  }
-
-  updateCart();
-  showToast();
+function add(name,price){
+let item=cart.find(x=>x.name===name);
+if(item){item.qty++}
+else{cart.push({name,price,qty:1})}
+updateCart();
 }
 
-function updateCart() {
-  let items = document.getElementById("items");
-  let count = 0;
-  let total = 0;
+function updateCart(){
+let items=document.getElementById("items");
+let count=0,total=0;
+items.innerHTML="";
 
-  items.innerHTML = "";
-
-  if (cart.length === 0) {
-    items.innerHTML = "<p>سبد خرید شما خالی است.</p>";
-  }
-
-  cart.forEach((item, index) => {
-    count += item.qty;
-    total += item.price * item.qty;
-
-    items.innerHTML += `
-      <div class="cart-item">
-        <span>${item.name} × ${item.qty}</span>
-        <span>${item.price * item.qty} تومان</span>
-        <button class="remove" onclick="removeItem(${index})">
-          حذف
-        </button>
-      </div>
-    `;
-  });
-
-  document.getElementById("count").innerText = count;
-  document.getElementById("total").innerText =
-    total.toLocaleString("fa-IR");
+if(cart.length===0){
+items.innerHTML="سبد خرید شما خالی است.";
 }
 
-function removeItem(index) {
-  cart.splice(index, 1);
-  updateCart();
+cart.forEach((item,index)=>{
+count+=item.qty;
+total+=item.price*item.qty;
+
+items.innerHTML+=`
+<div class="cart-item">
+<span>${item.name} × ${item.qty}</span>
+<span>${(item.price*item.qty).toLocaleString("fa-IR")}</span>
+<button class="remove" onclick="removeItem(${index})">حذف</button>
+</div>`;
+});
+
+document.getElementById("count").innerText=count;
+document.getElementById("total").innerText=total.toLocaleString("fa-IR");
 }
 
-function showToast() {
-  let toast = document.getElementById("toast");
-  toast.style.display = "block";
-
-  clearTimeout(window.toastTimer);
-
-  window.toastTimer = setTimeout(() => {
-    toast.style.display = "none";
-  }, 1800);
+function removeItem(index){
+cart.splice(index,1);
+updateCart();
 }
 
-function goCart() {
-  document.getElementById("cart").scrollIntoView({
-    behavior: "smooth"
-  });
+function goCart(){
+document.getElementById("cart").scrollIntoView({behavior:"smooth"});
 }
 
-function checkout() {
-  if (cart.length === 0) {
-    alert("سبد خرید شما خالی است!");
-    return;
-  }
+function checkout(){
+if(cart.length===0){
+alert("سبد خرید شما خالی است!");
+return;
+}
 
-  alert("سفارش شما آماده بررسی است. درگاه پرداخت هنوز متصل نشده است.");
+let total=cart.reduce((sum,item)=>sum+item.price*item.qty,0);
+
+let order=cart.map(item=>
+`${item.name} - تعداد: ${item.qty}`
+).join("\n");
+
+orderMessage=`🛍️ سفارش جدید
+
+📦 محصولات:
+${order}
+
+💰 مبلغ کل: ${total.toLocaleString("fa-IR")} تومان
+
+لطفاً سفارش من را بررسی کنید.`;
+
+document.getElementById("payment").style.display="block";
+document.getElementById("payment").scrollIntoView({behavior:"smooth"});
+}
+
+function copyOrder(){
+if(!orderMessage)return;
+
+if(navigator.clipboard){
+navigator.clipboard.writeText(orderMessage)
+.then(()=>alert("متن سفارش کپی شد."))
+.catch(()=>alert("کپی انجام نشد."));
+}else{
+alert(orderMessage);
+}
 }
 </script>
-
 </body>
-      </html>
-      
+</html>
